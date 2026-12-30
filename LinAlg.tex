@@ -191,5 +191,23 @@ $\norm x_1=\sum\abs{x_i}$, $\norm x_\infty=\max\abs{x_i}$, $\norm f_{L^2}^2=\int
 \kw{Auf Unterraum} $U$ mit ONB $q_1..q_k$: $P_Ux=\sum_{i=1}^k\sk{q_i}x\,q_i$ = beste Approx.\ in $U$; Abstand $\norm{x-P_Ux}=\sqrt{\norm x^2-\norm{P_Ux}^2}$.\\
 $\int_0^1t^k=\frac1{k+1}$;\quad $\int_{-1}^1t^k=\frac2{k+1}$ ($k$ gerade), $0$ ($k$ ungerade)
 
+%% ===== Woche 08 =====
+\thema{Gram-Schmidt, QR \& Projektoren}{4.4--4.5}
+\kw{Gram-Schmidt} $\{v_1..v_n\}\to$ ONB $\{q_1..q_n\}$, $\Span\{q_1..q_j\}=\Span\{v_1..v_j\}$
+\fml{q_1=\frac{v_1}{\norm{v_1}},\quad c_k=v_k-\sum_{i<k}\sk{q_i}{v_k}q_i,\quad q_k=\frac{c_k}{\norm{c_k}}}
+$c_k=0\Leftrightarrow v_k$ lin.\ abhängig von $v_1..v_{k-1}$ (weglassen). Norm und Skalarprodukt \emph{des Raumes} verwenden (z.\,B.\ $\int$)! Von Hand: $c_k$ darf vor dem Normieren skaliert werden.\\
+\kw{QR:} $A=[v_1..v_n]=QR$ mit $Q=[q_1..q_n]$, $R$ obere $\triangle$:
+\fml{r_{ik}=q_i\T v_k\ (i<k),\quad r_{kk}=\norm{c_k}>0,\qquad R=Q\T A}
+\kw{Bsp.} $\mat{1&1\\1&0}=\frac1{\sqrt2}\mat{1&1\\1&-1}\cdot\frac1{\sqrt2}\mat{2&1\\0&1}$.\; $Ax=b\Leftrightarrow Rx=Q\T b$. Quadratisch: $\abs{\det A}=\prod r_{kk}$.\\
+ONB auf $[-1,1]$: $\frac1{\sqrt2},\sqrt{\frac32}\,t,\sqrt{\frac58}(3t^2{-}1)$;\; auf $[0,1]$: $1,\sqrt3(2t{-}1),\sqrt5(6t^2{-}6t{+}1)$\\
+\kw{Projektor:} $P^2=P$.\; \kw{Orthogonal} $\Leftrightarrow$ zusätzlich $P\T=P$ ($x-Px\perp\Bild P$, $\sk x{Py}=\sk{Px}y$), sonst \kw{schief}.
+\begin{liste}
+\item Auf Vektor $u$: $P=\frac{uu\T}{u\T u}$;\; ONB in $U$: $P=UU\T=\sum q_iq_i\T$
+\item Auf $\Bild A$ (Spalten unabh.): $P=A(A\T A)\inv A\T$
+\item Schief: $P=\frac{uv\T}{v\T u}$, $\Bild=\Span\{u\}$, $\Kern=\{v\}^\perp$;\; $P=UV\T$ mit $V\T U=I$, $\Bild P=\Bild U$, $\Kern P=(\Bild V)^\perp$
+\item $I-P$ projiziert auf $\Kern P$ längs $\Bild P$. Ebene mit Normale $n$: $I-\frac{nn\T}{n\T n}$
+\item EW nur $0,1$;\; $\Rang P=\Spur P$;\; Spiegelung an $\Bild P$: $2P-I$
+\end{liste}
+
 \end{multicols*}
 \end{document}
