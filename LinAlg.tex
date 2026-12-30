@@ -1,7 +1,85 @@
-\documentclass{article}
+\documentclass[a4paper,landscape,8pt]{extarticle}
+
+% ---------- Pakete ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=5mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{xcolor}
+
+% ---------- Layout ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.9pt}
+\setlength{\columnsep}{3mm}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\fboxsep}{1.2pt}
+\setlength{\tabcolsep}{2.5pt}
+\setlength{\arraycolsep}{2pt}
+\setlength{\emergencystretch}{2em}
+\hbadness=10000
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % keine Silbentrennung
+\newcommand{\basesize}{\fontsize{7}{8.3}\selectfont}
+\definecolor{hauptfarbe}{RGB}{20,70,130}
+
+% ---------- Struktur ----------
+% \thema{Titel}{Kapitel im Skript}
+\newcommand{\thema}[2]{\par\vspace{2.2pt}\noindent
+  \colorbox{hauptfarbe}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{%
+    \textcolor{white}{\textbf{#1}\hfill\scriptsize #2}}}\par\nobreak\vspace{0.8pt}}
+\newcommand{\kw}[1]{\textcolor{hauptfarbe}{\textbf{#1}}}  % Stichwort
+\newcommand{\achtung}{\textcolor{red!75!black}{\textbf{Achtung:}} }
+\newcommand{\fml}[1]{\par{\centering$\displaystyle #1$\par}} % zentrierte Formel
+\newenvironment{liste}{\begin{list}{\textcolor{hauptfarbe}{\tiny$\blacksquare$}}{%
+  \setlength{\leftmargin}{6pt}\setlength{\labelwidth}{4pt}\setlength{\labelsep}{2pt}%
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0.3pt}}}{\end{list}}
+\newcounter{schritt}
+\newenvironment{rezept}{\begin{list}{\textcolor{hauptfarbe}{\textbf{\arabic{schritt}.}}}{\usecounter{schritt}%
+  \setlength{\leftmargin}{8.5pt}\setlength{\labelwidth}{6.5pt}\setlength{\labelsep}{2pt}%
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0.3pt}}}{\end{list}}
+
+% ---------- Mathe ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\T}{^{\mathsf{T}}}
+\renewcommand{\H}{^{\mathsf{H}}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\sk}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+% kompakte, aber lesbare Matrix (6pt)
+\newcommand{\mat}[1]{\left[\vcenter{\hbox{\fontsize{6}{6.8}\selectfont
+  \renewcommand{\arraystretch}{0.88}$\begin{matrix}#1\end{matrix}$}}\right]}
+\DeclareMathOperator{\Rang}{Rang}
+\DeclareMathOperator{\Kern}{Kern}
+\DeclareMathOperator{\Bild}{Bild}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Spur}{Spur}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\AM}{AM}
+\DeclareMathOperator{\GM}{GM}
 
 \begin{document}
+\basesize
+\begin{multicols*}{4}
+\raggedright
+\textcolor{hauptfarbe}{\large\textbf{Lineare Algebra}}\hfill{\fontsize{5}{6}\selectfont $A\in\R^{m\times n}$, $r=\Rang A$, EW/EV = Eigenwert/-vektor}
 
-Hello, World!
+%% ===== Woche 01 =====
+\thema{LGS, Rang \& Lösungsmenge}{1.1--1.2}
+$Ax=b$ mit $m$ Gleichungen, $n$ Unbekannten. $r$ = Anzahl Pivots, $n-r$ freie Variablen, $m-r$ Kompatibilitätsbedingungen (KB, Zeilen $0=c_i$).
+\begin{liste}
+\item \kw{Lösbar} $\Leftrightarrow$ alle KB erfüllt $\Leftrightarrow \Rang A=\Rang[A\,|\,b] \Leftrightarrow b\in\Bild A$
+\item \kw{Eindeutig} (falls lösbar) $\Leftrightarrow r=n$ (keine freien Variablen)
+\item $r=m$: lösbar für \emph{jedes} $b$;\; $r=m<n$: immer $\infty$ viele;\; $r=m=n$: immer genau eine
+\item $Ax=0$ hat nichttriviale Lösungen $\Leftrightarrow r<n$ (immer, falls $n>m$)
+\end{liste}
+\kw{Allgemeine Lösung:} $x=x_p+\alpha_1v_1+\dots+\alpha_{n-r}v_{n-r}$, mit $x_p$: freie Var. $=0$ setzen; $v_i\in\Kern A$: $i$-te freie Var. $=1$, übrige $0$, rechte Seite $0$.\\
+\kw{LGS mit Parameter:} bis zur Zeilenstufenform eliminieren, \emph{nie} durch Terme teilen, die $0$ sein können. Dann Fälle: Pivot $\neq0$ / Pivot $=0$ und KB erfüllt ($\infty$) / verletzt (keine).
 
+\end{multicols*}
 \end{document}
