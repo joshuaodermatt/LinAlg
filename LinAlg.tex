@@ -349,5 +349,21 @@ $\Bild A$ & $u_1..u_r$ & $\Kern A\T$ & $u_{r+1}..u_m$
 \item \kw{Reduziert:} nur $u_1..u_r$, $\Sigma_r$, $v_1..v_r$
 \end{liste}
 
+%% ===== Woche 14 (Repetition) =====
+\thema{Repetition: Schnell-Check}{}
+{\centering\begin{tabular}{@{}l|l|l@{}}
+Zerlegung & existiert für & Faktoren\\\hline
+$PA=LU$ & jede & $\triangle$, Zeilenstufenform\\
+$A=QR$ & Sp.\ unabh. & ONB, obere $\triangle$\\
+$A=SDS\inv$ & $\GM=\AM$ & EV, EW\\
+$A=QDQ\T$ & $A=A\T$ & ONB aus EV, EW\\
+$A=UTU\H$ & quadratisch & unitär, obere $\triangle$\\
+$A=SJS\inv$ & quadratisch & Hauptvektoren, Blöcke\\
+$A=U\Sigma V\T$ & jede & ONB, $\sqrt{\text{EW}(A\T A)}$, ONB
+\end{tabular}\par}
+\kw{Matrix konstruieren:} EW/EV vorgeben $\to A=SDS\inv$; symmetrisch $\to$ orthogonale EV; $\det=d$: $\diag(d,1,..,1)$; nicht diagonalisierbar: $\mat{\lambda&1\\0&\lambda}$; normal, nicht symm.: $\mat{a&-b\\b&a}$ (EW $a\pm ib$).\\
+\kw{Kontrollen:} $\Spur=\sum\lambda_i$, $\det=\prod\lambda_i$, $AS=SD$, $Q\T Q=I$, $A\cdot(\text{Kernvektor})=0$, $r+\dim\Kern=n$.\\
+\kw{Graphisch:} EV = Richtungen, die $A$ nicht dreht; Spiegelung $1,-1$; Projektion $1,0$; Scherung $1$ ($\AM2,\GM1$); Drehung ($\varphi\ne0,\pi$): keine reellen.
+
 \end{multicols*}
 \end{document}
