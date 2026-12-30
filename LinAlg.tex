@@ -235,5 +235,23 @@ Eindeutig $\Leftrightarrow\Rang A=n$ ($A\T A$ dann s.p.d.), sonst $\infty$ viele
 \kw{Bsp.} $(0,6),(1,0),(2,0)$: $\mat{3&3\\3&5}\hat x=\mat{6\\0}\Rightarrow b(t)=5-3t$.\\
 \kw{Nichtlinear:} $b=ce^{\alpha t}\to\ln b=\ln c+\alpha t$
 
+%% ===== Woche 10 =====
+\thema{Determinanten}{6.1--6.2}
+Definiert durch: (D1) $\det I=1$, (D2) Zeilen-/Spaltentausch $\Rightarrow$ Vorzeichenwechsel, (D3) linear in \emph{jeder einzelnen} Zeile/Spalte.
+\begin{liste}
+\item Zeile$_i+t\cdot$Zeile$_j$ ($i\ne j$): $\det$ bleibt gleich;\; Zeile $\cdot\,t$: $\det\cdot t$
+\item Zwei gleiche Zeilen, Nullzeile, lin.\ abhängig $\Rightarrow\det=0$
+\item $\det AB=\det A\det B$,\; $\det A\inv=\frac1{\det A}$,\; $\det A\T=\det A$,\; $\det(S\inv AS)=\det A$
+\item $\det(\alpha A)=\alpha^n\det A$;\; \achtung $\det(A+B)\neq\det A+\det B$
+\item Dreiecksmatrix: Produkt der Diagonale;\; $\det\mat{A&B\\0&D}=\det A\det D$
+\item $PA=LU$: $\det A=(-1)^{\#\text{Vertauschungen}}\prod u_{ii}$;\; $n$ ungerade, $A\T=-A\Rightarrow\det A=0$
+\end{liste}
+\kw{Entwicklung} nach Zeile $i$ (Spalte analog; die mit den meisten Nullen wählen):
+\fml{\det A=\sum_j(-1)^{i+j}a_{ij}\det A_{ij},\quad \text{Vorzeichen}\ \mat{+&-&+\\-&+&-\\+&-&+}}
+\kw{Sarrus} (nur $3\times3$): $aei+bfg+cdh-ceg-afh-bdi$ für $\mat{a&b&c\\d&e&f\\g&h&i}$\\
+\kw{Geometrie:} $\abs{\det[u\,v]}$ = Parallelogrammfläche, $\abs{\det[u\,v\,w]}=\abs{(u\times v)\cdot w}$ = Spatvolumen; Dreieck $\frac12$, Tetraeder $\frac16$. $A$ skaliert Volumen mit $\abs{\det A}$; $\det<0$ kehrt Orientierung um.\\
+$u\times v=\mat{u_2v_3-u_3v_2\\u_3v_1-u_1v_3\\u_1v_2-u_2v_1}$, $\perp u,v$, $\norm{u\times v}=\norm u\norm v\sin\angle(u,v)$\\
+\kw{Vandermonde:} $\det\mat{1&a&a^2\\1&b&b^2\\1&c&c^2}=(b-a)(c-a)(c-b)$
+
 \end{multicols*}
 \end{document}
