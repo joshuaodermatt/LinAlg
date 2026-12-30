@@ -151,5 +151,23 @@ $Ax=b$ lösbar $\Leftrightarrow b\perp\Kern A\T$.\; $\dim(U+W)=\dim U+\dim W-\di
 \fml{C\tilde x=x,\qquad \tilde x=C\inv x\quad(\text{LGS lösen})}
 In $\R^n$ mit $B=[b_1\dots b_n]$, $\tilde B=[\tilde b_1\dots\tilde b_n]$: $Bx=\tilde B\tilde x$, $C=B\inv\tilde B$. Direkt: $[B\,|\,\tilde B]\to[I\,|\,C]$.
 
+%% ===== Woche 06 =====
+\thema{Lineare Abbildungen}{3.1--3.3}
+\kw{Linear:} $F(\alpha x+y)=\alpha F(x)+F(y)$, also $F(0)=0$. \emph{Linear:} Ableitung, Integral, Auswertung $f(a)$, $\Spur$, $X\mapsto AX$, $A\mapsto A\T$. \emph{Nicht:} $x+c$, $\det$, $\norm\cdot$, $f^2$.\\
+\kw{Abbildungsmatrix} $F:X\to Y$, Basen $\mathcal B=\{b_1..b_n\}$, $\mathcal C=\{c_1..c_m\}$:
+\fml{\text{Spalte } j \text{ von } A = \text{Koordinaten von } F(b_j)\text{ in } \mathcal C}
+$Fb_j=\sum_ia_{ij}c_i$, $A\in\R^{\dim Y\times\dim X}$. Verkettung $G\circ F\leftrightarrow BA$; $F\inv\leftrightarrow A\inv$.\\
+\kw{Bsp.} Ableitung $\PP_4\to\PP_3$, Monome: $\mat{0&1&0&0\\0&0&2&0\\0&0&0&3}$.\\
+\kw{In neuen Basen} $\tilde{\mathcal B},\tilde{\mathcal C}$: $T$ wandelt $\tilde{\mathcal B}\to\mathcal B$ ($T\tilde x=x$), $S$ wandelt $\mathcal C\to\tilde{\mathcal C}$:
+\fml{\tilde A=S\,A\,T,\quad A=S\inv\tilde A\,T\inv;\qquad X=Y:\ \tilde A=T\inv AT}
+Spalten von $T$ ($S\inv$): neue Basis in alten Koord. Rang bleibt gleich; bei $X=Y$ auch EW, $\det$, $\Spur$.\\
+\kw{Dimensionssatz:} $\dim\Kern F+\dim\Bild F=\dim X$
+\begin{liste}
+\item \kw{injektiv} $\Leftrightarrow\Kern F=\{0\}\Leftrightarrow r=n$ (nur falls $n\le m$)
+\item \kw{surjektiv} $\Leftrightarrow\Bild F=Y\Leftrightarrow r=m$ (nur falls $m\le n$)
+\item \kw{bijektiv} (Isomorphismus; $X=Y$: Automorphismus) $\Leftrightarrow r=m=n$. Bei $\dim X=\dim Y$: injektiv $\Leftrightarrow$ surjektiv.
+\item $L_{A\T}$: gleicher Rang $r$, $\dim\Kern=m-r$; $L_A$ injektiv $\Leftrightarrow L_{A\T}$ surjektiv
+\end{liste}
+
 \end{multicols*}
 \end{document}
