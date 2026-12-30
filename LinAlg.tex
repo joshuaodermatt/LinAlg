@@ -288,5 +288,27 @@ mit $\sum P_i=I$, $P_iP_j=0$ ($i\ne j$). Nur diagonalisierbar: $A=\sum\lambda_is
 Symmetrisch: $\lambda\in\R$;\; antisymm.: $\lambda\in i\R$;\; orthogonal: $\abs\lambda=1$.\\
 \kw{Rayleigh} ($A=A\T$): $\lambda_{\min}\le\frac{x\T Ax}{x\T x}\le\lambda_{\max}$, angenommen in den EV.
 
+%% ===== Woche 12 =====
+\thema{Definitheit \& quadratische Formen}{7.4}
+\kw{Quadratische Form} $q(x)=x\T Ax$, $A=A\T$: $a_{ii}$ = Koeff.\ von $x_i^2$, $a_{ij}=\frac12$ Koeff.\ von $x_ix_j$. $ax_1^2+2bx_1x_2+cx_2^2\leftrightarrow\mat{a&b\\b&c}$ Für alle $x\neq0$:\\[1pt]
+{\centering\setlength{\tabcolsep}{1.8pt}\begin{tabular}{@{}l|l|l|l@{}}
+$A=A\T$ & $x\T Ax$ & EW & $2\times2$\\\hline
+pos.\ def.\ (s.p.d.) & $>0$ & alle $>0$ & $a>0$, $\det>0$\\
+neg.\ def. & $<0$ & alle $<0$ & $a<0$, $\det>0$\\
+pos.\ semidef. & $\ge0$ & alle $\ge0$ & $a,c\ge0$, $\det\ge0$\\
+indefinit & beides & $+$ und $-$ & $\det<0$
+\end{tabular}\par}
+\begin{liste}
+\item s.p.d.\ $\Leftrightarrow$ alle Pivots $>0$ (Gauss ohne Tausch) $\Leftrightarrow$ alle führenden Hauptminoren $>0$ (neg.\ def.: Vorzeichen $-,+,-,\dots$)
+\item Anzahl positiver Pivots = Anzahl positiver EW ($A$ symm.\ und regulär); Pivots $\neq$ EW, aber gleiches Produkt $\det A$
+\item s.p.d.\ $\Rightarrow$ regulär, $a_{ii}>0$, $A\inv$ s.p.d., $x\T Ay$ Skalarprodukt
+\item $A\T A$ immer pos.\ semidefinit; s.p.d.\ $\Leftrightarrow\Rang A=n$
+\end{liste}
+\kw{Bsp.} $x_1^2+8x_1x_2+cx_2^2$: $\mat{1&4\\4&c}\to$ Pivots $1,\,c-16$, also s.p.d.\ $\Leftrightarrow c>16$.\\
+\kw{Hauptachsentransformation:} $A=QDQ\T$, $y=Q\T x$ $\Rightarrow q=\sum\lambda_iy_i^2$\\
+\kw{Kegelschnitt} $x\T Ax=1$ in $\R^2$: $\lambda_1,\lambda_2>0$ \emph{Ellipse}, Halbachsen $\frac1{\sqrt{\lambda_i}}$ in Richtung $q_i$ (grösster EW = kürzeste Achse), Fläche $\frac{\pi}{\sqrt{\det A}}$;\; $\lambda_1>0>\lambda_2$ \emph{Hyperbel};\; $\lambda_1>0=\lambda_2$ \emph{zwei Parallelen};\; beide $\leq0$: leer. $\R^3$: alle $>0$ Ellipsoid, gemischt Hyperboloid.\\
+\kw{Bsp.} $5x_1^2+8x_1x_2+5x_2^2=1$: $A=\mat{5&4\\4&5}$, $\lambda=9,1$, EV $\mat{1\\1},\mat{1\\-1}$, Halbachsen $\frac13$, $1$.\\
+\kw{Extrema:} $\nabla g(x)=0$ und Hesse-Matrix s.p.d.\ $\Rightarrow$ Minimum, neg.\ def.\ $\Rightarrow$ Max., indefinit $\Rightarrow$ Sattel.
+
 \end{multicols*}
 \end{document}
