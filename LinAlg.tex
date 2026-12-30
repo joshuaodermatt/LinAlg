@@ -209,5 +209,31 @@ ONB auf $[-1,1]$: $\frac1{\sqrt2},\sqrt{\frac32}\,t,\sqrt{\frac58}(3t^2{-}1)$;\;
 \item EW nur $0,1$;\; $\Rang P=\Spur P$;\; Spiegelung an $\Bild P$: $2P-I$
 \end{liste}
 
+%% ===== Woche 09 =====
+\thema{Riesz, Adjungierte \& Ausgleichsrechnung}{4.5--5.2}
+\kw{Riesz:} Zu jedem linearen Funktional $\varphi:V\to\R$ ($\dim V<\infty$) gibt es genau ein $w$ mit $\varphi(v)=\sk wv$. Mit ONB $\{b_i\}$: $w=\sum\varphi(b_i)b_i$.
+\begin{liste}
+\item Beliebige Basis: $Gw=[\varphi(b_1),\dots,\varphi(b_n)]\T$ lösen ($G$ Gram-Matrix)
+\item Bsp.\ $\PP_3$ auf $[0,1]$, $\varphi(p)=p(\frac12)$: $w=-15t^2+15t-\frac32$
+\end{liste}
+\kw{Adjungierte} $F^*:W\to V$:\; $\sk{Fv}w_W=\sk v{F^*w}_V$ für alle $v,w$
+\begin{liste}
+\item In ONB: $a_{ij}=\sk{w_i}{Fv_j}$ und $F^*\leftrightarrow A\T$ (komplex $A\H$)
+\item Allgemein mit $\sk xy_V=x\T G_Vy$, $\sk xy_W=x\T G_Wy$:
+\fml{A^*=G_V\inv A\T G_W}
+\item $(FG)^*=G^*F^*$, $F^{**}=F$. Selbstadjungiert: $F^*=F$ (ONB: $A=A\T$)
+\end{liste}
+\kw{Ausgleichsrechnung} $\min_x\norm{Ax-b}_2$ ($m>n$). Residuum $b-A\hat x\perp\Bild A$ gibt die \kw{Normalengleichung}
+\fml{A\T A\,\hat x=A\T b}
+Eindeutig $\Leftrightarrow\Rang A=n$ ($A\T A$ dann s.p.d.), sonst $\infty$ viele. $A\hat x=P_{\Bild A}b$, Fehler$^2=\norm b^2-\norm{A\hat x}^2$.
+\begin{rezept}
+\item Ansatz, linear in den Parametern: $b(t)=x_1f_1(t)+\dots+x_nf_n(t)$
+\item Pro Messung $(t_i,b_i)$ eine Zeile: $A_{ij}=f_j(t_i)$
+\item $A\T A$, $A\T b$ berechnen, LGS lösen. Kontrolle: $A\T(b-A\hat x)=0$
+\end{rezept}
+\kw{Gerade} $x_1+x_2t$: $\mat{m&\sum t_i\\\sum t_i&\sum t_i^2}\mat{x_1\\x_2}=\mat{\sum b_i\\\sum t_ib_i}$.\\
+\kw{Bsp.} $(0,6),(1,0),(2,0)$: $\mat{3&3\\3&5}\hat x=\mat{6\\0}\Rightarrow b(t)=5-3t$.\\
+\kw{Nichtlinear:} $b=ce^{\alpha t}\to\ln b=\ln c+\alpha t$
+
 \end{multicols*}
 \end{document}
