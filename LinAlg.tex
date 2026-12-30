@@ -253,5 +253,40 @@ Definiert durch: (D1) $\det I=1$, (D2) Zeilen-/Spaltentausch $\Rightarrow$ Vorze
 $u\times v=\mat{u_2v_3-u_3v_2\\u_3v_1-u_1v_3\\u_1v_2-u_2v_1}$, $\perp u,v$, $\norm{u\times v}=\norm u\norm v\sin\angle(u,v)$\\
 \kw{Vandermonde:} $\det\mat{1&a&a^2\\1&b&b^2\\1&c&c^2}=(b-a)(c-a)(c-b)$
 
+%% ===== Woche 11 =====
+\thema{Eigenwerte \& Diagonalisierung}{7.1--7.3}
+$Ax=\lambda x$, $x\neq0$. \kw{EW:} $\det(A-\lambda I)=0$. \kw{EV:} $E_\lambda=\Kern(A-\lambda I)$
+\fml{\Spur A=\textstyle\sum\lambda_i,\qquad\det A=\prod\lambda_i}
+$2\times2$: $\lambda^2-(\Spur A)\lambda+\det A=0$\\
+\kw{Multiplizitäten:} AM = Vielfachheit der Nullstelle, $\GM=\dim E_\lambda=n-\Rang(A-\lambda I)$, $1\le\GM\le\AM$, $\sum\AM=n$ (in $\C$).
+\begin{liste}
+\item \kw{Diagonalisierbar} $\Leftrightarrow\GM=\AM$ für alle EW $\Leftrightarrow n$ lin.\ unabh.\ EV. Hinreichend: $n$ verschiedene EW, oder $A$ symmetrisch/normal.
+\item EV zu verschiedenen EW sind lin.\ unabhängig
+\item Reelle $A$: komplexe EW in Paaren $\lambda,\bar\lambda$ mit EV $x,\bar x$; $n$ ungerade $\Rightarrow$ mind.\ ein reeller EW
+\end{liste}
+\kw{$A=SDS\inv$}: $S=[s_1..s_n]$ EV, $D=\diag(\lambda_i)$, gleiche Reihenfolge!
+\fml{A^k=SD^kS\inv,\qquad e^{At}=Se^{Dt}S\inv,}
+mit $e^{Dt}=\diag(e^{\lambda_1t},\dots,e^{\lambda_nt})$.\\
+\kw{DGL} $\dot u=Au$: $u(t)=Se^{Dt}S\inv u(0)=\sum c_ie^{\lambda_it}s_i$ mit $Sc=u(0)$.\\
+2.\ Ordnung $\ddot y+a\dot y+by=0$: $u=\mat{y\\\dot y}$, $A=\mat{0&1\\-b&-a}$.\\
+\kw{Rekursion} $u_{k+1}=Au_k$: $u_k=\sum c_i\lambda_i^ks_i$\\
+\kw{EW-Tricks} (EV $x$ bleibt, ausser bei $A\T$, $S\inv AS$)\\[1pt]
+{\centering\begin{tabular}{@{}l|cccccc@{}}
+Matrix & $A^k$ & $A\inv$ & $A+cI$ & $cA$ & $A\T$ & $S\inv AS$\\\hline
+EW & $\lambda^k$ & $1/\lambda$ & $\lambda+c$ & $c\lambda$ & $\lambda$ & $\lambda$ (EV $S\inv x$)
+\end{tabular}\par}
+\begin{liste}
+\item (Block-)Dreiecksmatrix: EW auf der Diagonale (der Blöcke)
+\item Alle Zeilensummen $=s\Rightarrow$ EW $s$ mit EV $(1,..,1)\T$;\; singulär $\Leftrightarrow\lambda=0$, $E_0=\Kern A$
+\item $uv\T$: EW $v\T u$ (EV $u$), sonst $0$;\; $AB$ und $BA$: gleiche EW $\neq0$
+\item Ähnlich ($B=S\inv AS$) $\Rightarrow$ gleiches char.\ Polynom, EW, AM, GM. Umkehrung falsch!
+\end{liste}
+\kw{Spektralsatz:} $A=A\T$ reell $\Rightarrow$ alle EW reell, EV zu verschiedenen EW $\perp$, $A=QDQ\T$ mit $Q$ orthogonal. Mehrfacher EW: Gram-Schmidt \emph{innerhalb} $E_\lambda$!
+\fml{A=\textstyle\sum\lambda_iq_iq_i\T=\sum\lambda_iP_i}
+mit $\sum P_i=I$, $P_iP_j=0$ ($i\ne j$). Nur diagonalisierbar: $A=\sum\lambda_is_iv_i\T$, $v_i\T$ = Zeilen von $S\inv$ (schiefe Projektoren).\\
+\kw{Normal} $A\T A=AA\T$ $\Leftrightarrow$ unitär diagonalisierbar ($n$ orthogonale EV in $\C^n$).\\
+Symmetrisch: $\lambda\in\R$;\; antisymm.: $\lambda\in i\R$;\; orthogonal: $\abs\lambda=1$.\\
+\kw{Rayleigh} ($A=A\T$): $\lambda_{\min}\le\frac{x\T Ax}{x\T x}\le\lambda_{\max}$, angenommen in den EV.
+
 \end{multicols*}
 \end{document}
