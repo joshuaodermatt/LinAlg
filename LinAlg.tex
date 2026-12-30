@@ -1,7 +1,369 @@
-\documentclass{article}
+\documentclass[a4paper,landscape,8pt]{extarticle}
+
+% ---------- Pakete ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=5mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{xcolor}
+
+% ---------- Layout ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.9pt}
+\setlength{\columnsep}{3mm}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\fboxsep}{1.2pt}
+\setlength{\tabcolsep}{2.5pt}
+\setlength{\arraycolsep}{2pt}
+\setlength{\emergencystretch}{2em}
+\hbadness=10000
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % keine Silbentrennung
+\newcommand{\basesize}{\fontsize{7}{8.3}\selectfont}
+\definecolor{hauptfarbe}{RGB}{20,70,130}
+
+% ---------- Struktur ----------
+% \thema{Titel}{Kapitel im Skript}
+\newcommand{\thema}[2]{\par\vspace{2.2pt}\noindent
+  \colorbox{hauptfarbe}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{%
+    \textcolor{white}{\textbf{#1}\hfill\scriptsize #2}}}\par\nobreak\vspace{0.8pt}}
+\newcommand{\kw}[1]{\textcolor{hauptfarbe}{\textbf{#1}}}  % Stichwort
+\newcommand{\achtung}{\textcolor{red!75!black}{\textbf{Achtung:}} }
+\newcommand{\fml}[1]{\par{\centering$\displaystyle #1$\par}} % zentrierte Formel
+\newenvironment{liste}{\begin{list}{\textcolor{hauptfarbe}{\tiny$\blacksquare$}}{%
+  \setlength{\leftmargin}{6pt}\setlength{\labelwidth}{4pt}\setlength{\labelsep}{2pt}%
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0.3pt}}}{\end{list}}
+\newcounter{schritt}
+\newenvironment{rezept}{\begin{list}{\textcolor{hauptfarbe}{\textbf{\arabic{schritt}.}}}{\usecounter{schritt}%
+  \setlength{\leftmargin}{8.5pt}\setlength{\labelwidth}{6.5pt}\setlength{\labelsep}{2pt}%
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0.3pt}}}{\end{list}}
+
+% ---------- Mathe ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\T}{^{\mathsf{T}}}
+\renewcommand{\H}{^{\mathsf{H}}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\sk}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+% kompakte, aber lesbare Matrix (6pt)
+\newcommand{\mat}[1]{\left[\vcenter{\hbox{\fontsize{6}{6.8}\selectfont
+  \renewcommand{\arraystretch}{0.88}$\begin{matrix}#1\end{matrix}$}}\right]}
+\DeclareMathOperator{\Rang}{Rang}
+\DeclareMathOperator{\Kern}{Kern}
+\DeclareMathOperator{\Bild}{Bild}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Spur}{Spur}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\AM}{AM}
+\DeclareMathOperator{\GM}{GM}
 
 \begin{document}
+\basesize
+\begin{multicols*}{4}
+\raggedright
+\textcolor{hauptfarbe}{\large\textbf{Lineare Algebra}}\hfill{\fontsize{5}{6}\selectfont $A\in\R^{m\times n}$, $r=\Rang A$, EW/EV = Eigenwert/-vektor}
 
-Hello, World!
+%% ===== Woche 01 =====
+\thema{LGS, Rang \& Lösungsmenge}{1.1--1.2}
+$Ax=b$ mit $m$ Gleichungen, $n$ Unbekannten. $r$ = Anzahl Pivots, $n-r$ freie Variablen, $m-r$ Kompatibilitätsbedingungen (KB, Zeilen $0=c_i$).
+\begin{liste}
+\item \kw{Lösbar} $\Leftrightarrow$ alle KB erfüllt $\Leftrightarrow \Rang A=\Rang[A\,|\,b] \Leftrightarrow b\in\Bild A$
+\item \kw{Eindeutig} (falls lösbar) $\Leftrightarrow r=n$ (keine freien Variablen)
+\item $r=m$: lösbar für \emph{jedes} $b$;\; $r=m<n$: immer $\infty$ viele;\; $r=m=n$: immer genau eine
+\item $Ax=0$ hat nichttriviale Lösungen $\Leftrightarrow r<n$ (immer, falls $n>m$)
+\end{liste}
+\kw{Allgemeine Lösung:} $x=x_p+\alpha_1v_1+\dots+\alpha_{n-r}v_{n-r}$, mit $x_p$: freie Var. $=0$ setzen; $v_i\in\Kern A$: $i$-te freie Var. $=1$, übrige $0$, rechte Seite $0$.\\
+\kw{LGS mit Parameter:} bis zur Zeilenstufenform eliminieren, \emph{nie} durch Terme teilen, die $0$ sein können. Dann Fälle: Pivot $\neq0$ / Pivot $=0$ und KB erfüllt ($\infty$) / verletzt (keine).
 
+%% ===== Woche 02 =====
+\thema{Matrizen, Inverse \& LU}{1.3--1.6}
+\begin{liste}
+\item $(AB)\T=B\T A\T$,\; $(AB)\inv=B\inv A\inv$,\; $(A\T)\inv=(A\inv)\T$
+\item $\Rang(AB)\le\min\{\Rang A,\Rang B\}$;\; $\Rang A=\Rang A\T=\Rang A\T A$
+\item $DA$ ($D$ diagonal) skaliert \emph{Zeilen}, $AD$ skaliert \emph{Spalten}
+\item $AB=0\not\Rightarrow A=0$ oder $B=0$;\; $(A+B)^2=A^2+AB+BA+B^2$
+\item $A\T A$, $AA\T$, $A+A\T$ sind symmetrisch, $A-A\T$ antisymmetrisch
+\end{liste}
+\kw{Invertierbar} ($A\in\R^{n\times n}$ regulär) $\Leftrightarrow \Rang A=n \Leftrightarrow \det A\neq0 \Leftrightarrow \Kern A=\{0\} \Leftrightarrow Ax=b$ für alle $b$ (eindeutig) lösbar $\Leftrightarrow$ Spalten/Zeilen sind Basis von $\R^n$ $\Leftrightarrow 0$ ist kein EW.\\
+\kw{Gauss-Jordan:} $[A\,|\,I]\to[I\,|\,A\inv]$.\quad
+$\mat{a&b\\c&d}\inv=\frac1{ad-bc}\mat{d&-b\\-c&a}$\\
+\kw{Blockdreieck:} $\mat{A&B\\0&D}\inv=\mat{A\inv&-A\inv BD\inv\\0&D\inv}$\\
+\kw{LU-Zerlegung} $PA=LU$ ($L$: untere $\triangle$ mit Einsen, $U$: Zeilenstufenform)
+\begin{rezept}
+\item Gauss ohne Skalieren von Zeilen. Schritt \glqq Zeile$_i\,-\,\ell\cdot$Zeile$_j$\grqq{} $\Rightarrow$ Eintrag $L_{ij}=+\ell$.
+\item Zeilentausch: in $U$ und $P$ tauschen, in $L$ nur die \emph{bereits berechneten} Einträge (unter der Diagonalen).
+\item $Ax=b$ lösen: $Ly=Pb$ (vorwärts), dann $Ux=y$ (rückwärts).
+\end{rezept}
+Ohne Zeilentausch ist LU einer regulären Matrix eindeutig. $P\inv=P\T$.\\
+\kw{Eliminationsmatrix} $E_{ij}(\ell)$: $I$ mit $\ell$ an Stelle $ij$; $E_{ij}(\ell)\inv=E_{ij}(-\ell)$. $EA$ wirkt auf Zeilen, $AE$ auf Spalten.
+
+%% ===== Woche 03 =====
+\thema{Orthogonale Matrizen}{1.7--1.8}
+$\sk xy=x\T y$,\; $\norm x_2=\sqrt{x\T x}$,\; $\cos\angle(x,y)=\frac{\sk xy}{\norm x\norm y}$\\
+\kw{Orthogonal:} $Q\T Q=I$ (unitär: $Q\H Q=I$) $\Leftrightarrow Q\inv=Q\T$ $\Leftrightarrow$ Spalten bilden ONB (Zeilen dann auch). \achtung Spalten müssen Norm $1$ haben!
+\begin{liste}
+\item Erhält Skalarprodukt, Längen, Winkel: $\sk{Qx}{Qy}=\sk xy$, $\norm{Qx}=\norm x$
+\item $Q_1Q_2$, $Q\inv$, $I$, Permutationen orthogonal;\; $\det Q=\pm1$;\; $\abs\lambda=1$
+\end{liste}
+\kw{Drehung} um $\varphi$ (Gegenuhrzeigersinn):
+$D(\varphi)=\mat{\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi}$,\; $D(\varphi)\inv=D(-\varphi)=D(\varphi)\T$\\
+\kw{Givens:} $G(\varphi)=D(-\varphi)=\mat{c&s\\-s&c}$. Mit $c=\frac ar$, $s=\frac br$, $r=\sqrt{a^2+b^2}$ gilt $G\mat{a\\b}=\mat{r\\0}$. In $\R^n$: $c,s$ in Zeilen/Spalten $i,j$, sonst $I$.\\
+\kw{Drehung in $\R^3$} um $e_3$: $\mat{c&-s&0\\s&c&0\\0&0&1}$,\; um $e_1$: $\mat{1&0&0\\0&c&-s\\0&s&c}$,\; um $e_2$: $\mat{c&0&s\\0&1&0\\-s&0&c}$. Achse = EV zu $\lambda=1$, $\Spur=1+2\cos\varphi$.\\
+\kw{Householder} (Spiegelung an Ebene $\perp u$): $Q=I-2\frac{uu\T}{u\T u}$. $Q=Q\T=Q\inv$, $\det Q=-1$, $Qu=-u$, $Qx=x$ für $x\perp u$.\\
+$x$ auf $\pm\norm x e_1$ spiegeln: $u=x\mp\norm xe_1$. \kw{2D}, Achse im Winkel $\frac\varphi2$: $\mat{\cos\varphi&\sin\varphi\\\sin\varphi&-\cos\varphi}$
+
+%% ===== Woche 04 =====
+\thema{Vektorräume, Bild \& Kern}{2.1--2.2}
+\kw{Unterraum} $U\subseteq V$: (0) $0\in U$, (1) $x,y\in U\Rightarrow x+y\in U$, (2) $\alpha x\in U$. Kurz: $\alpha u+v\in U$. \kw{Widerlegen:} $0\notin U$ oder ein konkretes Gegenbeispiel.
+\begin{liste}
+\item \kw{Ja:} $\Span\{\dots\}$, $\Kern$, $\Bild$, $U\cap W$, $U+W$, $\{Ax=0\}$, $\{f: f(a)=0\}$, symmetrische Matrizen, $\{\Spur A=0\}$, gerade Funktionen
+\item \kw{Nein:} $\{Ax=b\}$ mit $b\ne0$, $U\cup W$ (i.\,A.), $\{f(a)=1\}$, $\{\det A=0\}$, reguläre Matrizen, $\{x_1x_2=0\}$, $\{x\ge0\}$, Polynome vom Grad \emph{genau} $n$
+\end{liste}
+$\PP_n$ = Polynome vom Grad $\le n-1$, also $\dim\PP_n=n$ \emph{(Skript-Konvention!)}. $\dim\R^{m\times n}=mn$, symmetrisch: $\frac{n(n+1)}2$, antisymm.: $\frac{n(n-1)}2$. $C^k$, $L^2$, $\PP$: $\infty$-dimensional.\\
+$\Bild A=\{Ax\}=\Span\{a_1,\dots,a_n\}\subseteq\R^m$,\; $\Kern A=\{x:Ax=0\}\subseteq\R^n$\\
+\kw{Erzeugendensystem:} jedes $b\in V$ ist Linearkombination. In $\R^m$: $[v_1\dots v_k]$ hat $\Rang=m$. Liegt $b\in\Span\{v_i\}$? $\to$ LGS $[v_1\dots v_k\,|\,b]$ lösbar?
+
+%% ===== Woche 05 =====
+\thema{Basis, Dimension \& Fundamentalsatz}{2.3--2.6}
+\kw{Linear unabhängig:} $\sum x_iv_i=0\Rightarrow$ alle $x_i=0$. In $\R^m$: $\Leftrightarrow\Rang[v_1\dots v_k]=k$; bei $k=m$: $\det\ne0$. Polynome/Matrizen: zuerst Koordinatenvektoren bilden. Funktionen: mehrere Werte $t_i$ einsetzen, LGS nur trivial lösbar $\Rightarrow$ unabhängig.\\
+$\dim V=n$: mehr als $n$ Elemente sind abhängig, weniger als $n$ nicht erzeugend; genau $n$: unabhängig $\Leftrightarrow$ erzeugend $\Leftrightarrow$ Basis.\\
+\kw{Basen aus der Zeilenstufenform $U$ von $A$}
+\begin{liste}
+\item $\Bild A$: Pivotspalten von $A$ (\emph{nicht} von $U$! $\Bild A\neq\Bild U$)
+\item $\Bild A\T$ (Zeilenraum): Zeilen $\neq0$ von $U$
+\item $\Kern A=\Kern U$: je freie Variable eine Lösung von $Ux=0$
+\item $\Kern A\T$: $A\T y=0$ lösen, oder die KB ablesen ($y\T b=0$)
+\end{liste}
+\kw{Fundamentalsatz I}\\[1pt]
+{\centering\begin{tabular}{@{}l|ll@{}}
+in $\R^n$ & $\dim\Bild A\T=r$ & $\dim\Kern A=n-r$\\
+in $\R^m$ & $\dim\Bild A=r$ & $\dim\Kern A\T=m-r$
+\end{tabular}\par}
+$\Kern A\perp\Bild A\T$, $\Bild A\perp\Kern A\T$ (orthogonale Komplemente): $\R^n=\Kern A\oplus\Bild A\T$, $\R^m=\Bild A\oplus\Kern A\T$ mit eindeutiger Zerlegung.\\
+$Ax=b$ lösbar $\Leftrightarrow b\perp\Kern A\T$.\; $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$\\
+\kw{Basiswechsel} alt $\mathcal B=\{b_j\}$, neu $\tilde{\mathcal B}=\{\tilde b_j\}$: Spalte $j$ von $C$ = Koordinaten von $\tilde b_j$ in $\mathcal B$.
+\fml{C\tilde x=x,\qquad \tilde x=C\inv x\quad(\text{LGS lösen})}
+In $\R^n$ mit $B=[b_1\dots b_n]$, $\tilde B=[\tilde b_1\dots\tilde b_n]$: $Bx=\tilde B\tilde x$, $C=B\inv\tilde B$. Direkt: $[B\,|\,\tilde B]\to[I\,|\,C]$.
+
+%% ===== Woche 06 =====
+\thema{Lineare Abbildungen}{3.1--3.3}
+\kw{Linear:} $F(\alpha x+y)=\alpha F(x)+F(y)$, also $F(0)=0$. \emph{Linear:} Ableitung, Integral, Auswertung $f(a)$, $\Spur$, $X\mapsto AX$, $A\mapsto A\T$. \emph{Nicht:} $x+c$, $\det$, $\norm\cdot$, $f^2$.\\
+\kw{Abbildungsmatrix} $F:X\to Y$, Basen $\mathcal B=\{b_1..b_n\}$, $\mathcal C=\{c_1..c_m\}$:
+\fml{\text{Spalte } j \text{ von } A = \text{Koordinaten von } F(b_j)\text{ in } \mathcal C}
+$Fb_j=\sum_ia_{ij}c_i$, $A\in\R^{\dim Y\times\dim X}$. Verkettung $G\circ F\leftrightarrow BA$; $F\inv\leftrightarrow A\inv$.\\
+\kw{Bsp.} Ableitung $\PP_4\to\PP_3$, Monome: $\mat{0&1&0&0\\0&0&2&0\\0&0&0&3}$.\\
+\kw{In neuen Basen} $\tilde{\mathcal B},\tilde{\mathcal C}$: $T$ wandelt $\tilde{\mathcal B}\to\mathcal B$ ($T\tilde x=x$), $S$ wandelt $\mathcal C\to\tilde{\mathcal C}$:
+\fml{\tilde A=S\,A\,T,\quad A=S\inv\tilde A\,T\inv;\qquad X=Y:\ \tilde A=T\inv AT}
+Spalten von $T$ ($S\inv$): neue Basis in alten Koord. Rang bleibt gleich; bei $X=Y$ auch EW, $\det$, $\Spur$.\\
+\kw{Dimensionssatz:} $\dim\Kern F+\dim\Bild F=\dim X$
+\begin{liste}
+\item \kw{injektiv} $\Leftrightarrow\Kern F=\{0\}\Leftrightarrow r=n$ (nur falls $n\le m$)
+\item \kw{surjektiv} $\Leftrightarrow\Bild F=Y\Leftrightarrow r=m$ (nur falls $m\le n$)
+\item \kw{bijektiv} (Isomorphismus; $X=Y$: Automorphismus) $\Leftrightarrow r=m=n$. Bei $\dim X=\dim Y$: injektiv $\Leftrightarrow$ surjektiv.
+\item $L_{A\T}$: gleicher Rang $r$, $\dim\Kern=m-r$; $L_A$ injektiv $\Leftrightarrow L_{A\T}$ surjektiv
+\end{liste}
+
+%% ===== Woche 07 =====
+\thema{Normen \& Skalarprodukte}{4.1, 4.3}
+\kw{Norm:} (N1) $\norm v=0\Rightarrow v=0$, (N2) $\norm{\alpha v}=\abs\alpha\norm v$, (N3) $\norm{v+w}\le\norm v+\norm w$.\\
+$\norm x_1=\sum\abs{x_i}$, $\norm x_\infty=\max\abs{x_i}$, $\norm f_{L^2}^2=\int f^2$;\; $\norm x_\infty\le\norm x_2\le\norm x_1$\\
+\kw{Matrixnorm} $\norm A=\max_{\norm x=1}\norm{Ax}$: $\norm{Ax}\le\norm A\norm x$, $\norm{AB}\le\norm A\norm B$
+\begin{liste}
+\item $\norm A_1$ = max.\ \emph{Spalten}summe der $\abs{a_{ij}}$;\; $\norm A_\infty$ = max.\ \emph{Zeilen}summe
+\item $\norm A_2=\sqrt{\lambda_{\max}(A\T A)}$;\; $A$ symmetrisch: $\max\abs{\lambda_i}$;\; orthogonal: $1$
+\item $\norm A_F=\sqrt{\sum a_{ij}^2}=\sqrt{\Spur(A\T A)}$ (nicht induziert);\; $\norm A_2\le\norm A_F$
+\item $\norm{A\inv}_2=1/\sqrt{\lambda_{\min}(A\T A)}$;\; $\abs\lambda\le\norm A$ für jeden EW
+\end{liste}
+\kw{Skalarprodukt:} (S1) linear im \emph{2.}\ Argument, (S2) symmetrisch, (S3) $\sk xx\ge0$ und $=0$ nur für $x=0$. Bsp.: $x\T y$;\; $x\T Gy$ mit $G$ s.p.d.;\; $\int_a^bfg\,dt$;\; $\Spur(A\T B)$.\\
+\kw{Gram-Matrix:} $G_{ij}=\sk{b_i}{b_j}$ (s.p.d.) $\Rightarrow\sk xy=\mathbf x\T G\mathbf y$ in Koordinaten.\\
+\kw{Cauchy-Schwarz:} $\abs{\sk xy}\le\norm x\norm y$ (\glqq=\grqq{} $\Leftrightarrow$ lin.\ abhängig)\\
+\kw{Pythagoras:} $x\perp y\Rightarrow\norm{x\pm y}^2=\norm x^2+\norm y^2$\\
+\kw{Norm aus Skalarprodukt} $\Leftrightarrow\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$. Allg.: $\norm{x+y}^2=\norm x^2+2\sk xy+\norm y^2$\\
+\kw{Projektion} auf $y$:\; $P_yx=\dfrac{\sk yx}{\sk yy}\,y$, Rest $x-P_yx\perp y$\\
+\kw{ONB} $\{e_i\}$ (orthonormal $\Rightarrow$ lin.\ unabh.): $v=\sum\sk{e_i}v\,e_i$\\
+\kw{Parseval:} $\sk vw=\sum\sk{e_i}v\sk{e_i}w$,\; $\norm v^2=\sum\sk{e_i}v^2$\\
+\kw{Auf Unterraum} $U$ mit ONB $q_1..q_k$: $P_Ux=\sum_{i=1}^k\sk{q_i}x\,q_i$ = beste Approx.\ in $U$; Abstand $\norm{x-P_Ux}=\sqrt{\norm x^2-\norm{P_Ux}^2}$.\\
+$\int_0^1t^k=\frac1{k+1}$;\quad $\int_{-1}^1t^k=\frac2{k+1}$ ($k$ gerade), $0$ ($k$ ungerade)
+
+%% ===== Woche 08 =====
+\thema{Gram-Schmidt, QR \& Projektoren}{4.4--4.5}
+\kw{Gram-Schmidt} $\{v_1..v_n\}\to$ ONB $\{q_1..q_n\}$, $\Span\{q_1..q_j\}=\Span\{v_1..v_j\}$
+\fml{q_1=\frac{v_1}{\norm{v_1}},\quad c_k=v_k-\sum_{i<k}\sk{q_i}{v_k}q_i,\quad q_k=\frac{c_k}{\norm{c_k}}}
+$c_k=0\Leftrightarrow v_k$ lin.\ abhängig von $v_1..v_{k-1}$ (weglassen). Norm und Skalarprodukt \emph{des Raumes} verwenden (z.\,B.\ $\int$)! Von Hand: $c_k$ darf vor dem Normieren skaliert werden.\\
+\kw{QR:} $A=[v_1..v_n]=QR$ mit $Q=[q_1..q_n]$, $R$ obere $\triangle$:
+\fml{r_{ik}=q_i\T v_k\ (i<k),\quad r_{kk}=\norm{c_k}>0,\qquad R=Q\T A}
+\kw{Bsp.} $\mat{1&1\\1&0}=\frac1{\sqrt2}\mat{1&1\\1&-1}\cdot\frac1{\sqrt2}\mat{2&1\\0&1}$.\; $Ax=b\Leftrightarrow Rx=Q\T b$. Quadratisch: $\abs{\det A}=\prod r_{kk}$.\\
+ONB auf $[-1,1]$: $\frac1{\sqrt2},\sqrt{\frac32}\,t,\sqrt{\frac58}(3t^2{-}1)$;\; auf $[0,1]$: $1,\sqrt3(2t{-}1),\sqrt5(6t^2{-}6t{+}1)$\\
+\kw{Projektor:} $P^2=P$.\; \kw{Orthogonal} $\Leftrightarrow$ zusätzlich $P\T=P$ ($x-Px\perp\Bild P$, $\sk x{Py}=\sk{Px}y$), sonst \kw{schief}.
+\begin{liste}
+\item Auf Vektor $u$: $P=\frac{uu\T}{u\T u}$;\; ONB in $U$: $P=UU\T=\sum q_iq_i\T$
+\item Auf $\Bild A$ (Spalten unabh.): $P=A(A\T A)\inv A\T$
+\item Schief: $P=\frac{uv\T}{v\T u}$, $\Bild=\Span\{u\}$, $\Kern=\{v\}^\perp$;\; $P=UV\T$ mit $V\T U=I$, $\Bild P=\Bild U$, $\Kern P=(\Bild V)^\perp$
+\item $I-P$ projiziert auf $\Kern P$ längs $\Bild P$. Ebene mit Normale $n$: $I-\frac{nn\T}{n\T n}$
+\item EW nur $0,1$;\; $\Rang P=\Spur P$;\; Spiegelung an $\Bild P$: $2P-I$
+\end{liste}
+
+%% ===== Woche 09 =====
+\thema{Riesz, Adjungierte \& Ausgleichsrechnung}{4.5--5.2}
+\kw{Riesz:} Zu jedem linearen Funktional $\varphi:V\to\R$ ($\dim V<\infty$) gibt es genau ein $w$ mit $\varphi(v)=\sk wv$. Mit ONB $\{b_i\}$: $w=\sum\varphi(b_i)b_i$.
+\begin{liste}
+\item Beliebige Basis: $Gw=[\varphi(b_1),\dots,\varphi(b_n)]\T$ lösen ($G$ Gram-Matrix)
+\item Bsp.\ $\PP_3$ auf $[0,1]$, $\varphi(p)=p(\frac12)$: $w=-15t^2+15t-\frac32$
+\end{liste}
+\kw{Adjungierte} $F^*:W\to V$:\; $\sk{Fv}w_W=\sk v{F^*w}_V$ für alle $v,w$
+\begin{liste}
+\item In ONB: $a_{ij}=\sk{w_i}{Fv_j}$ und $F^*\leftrightarrow A\T$ (komplex $A\H$)
+\item Allgemein mit $\sk xy_V=x\T G_Vy$, $\sk xy_W=x\T G_Wy$:
+\fml{A^*=G_V\inv A\T G_W}
+\item $(FG)^*=G^*F^*$, $F^{**}=F$. Selbstadjungiert: $F^*=F$ (ONB: $A=A\T$)
+\end{liste}
+\kw{Ausgleichsrechnung} $\min_x\norm{Ax-b}_2$ ($m>n$). Residuum $b-A\hat x\perp\Bild A$ gibt die \kw{Normalengleichung}
+\fml{A\T A\,\hat x=A\T b}
+Eindeutig $\Leftrightarrow\Rang A=n$ ($A\T A$ dann s.p.d.), sonst $\infty$ viele. $A\hat x=P_{\Bild A}b$, Fehler$^2=\norm b^2-\norm{A\hat x}^2$.
+\begin{rezept}
+\item Ansatz, linear in den Parametern: $b(t)=x_1f_1(t)+\dots+x_nf_n(t)$
+\item Pro Messung $(t_i,b_i)$ eine Zeile: $A_{ij}=f_j(t_i)$
+\item $A\T A$, $A\T b$ berechnen, LGS lösen. Kontrolle: $A\T(b-A\hat x)=0$
+\end{rezept}
+\kw{Gerade} $x_1+x_2t$: $\mat{m&\sum t_i\\\sum t_i&\sum t_i^2}\mat{x_1\\x_2}=\mat{\sum b_i\\\sum t_ib_i}$.\\
+\kw{Bsp.} $(0,6),(1,0),(2,0)$: $\mat{3&3\\3&5}\hat x=\mat{6\\0}\Rightarrow b(t)=5-3t$.\\
+\kw{Nichtlinear:} $b=ce^{\alpha t}\to\ln b=\ln c+\alpha t$
+
+%% ===== Woche 10 =====
+\thema{Determinanten}{6.1--6.2}
+Definiert durch: (D1) $\det I=1$, (D2) Zeilen-/Spaltentausch $\Rightarrow$ Vorzeichenwechsel, (D3) linear in \emph{jeder einzelnen} Zeile/Spalte.
+\begin{liste}
+\item Zeile$_i+t\cdot$Zeile$_j$ ($i\ne j$): $\det$ bleibt gleich;\; Zeile $\cdot\,t$: $\det\cdot t$
+\item Zwei gleiche Zeilen, Nullzeile, lin.\ abhängig $\Rightarrow\det=0$
+\item $\det AB=\det A\det B$,\; $\det A\inv=\frac1{\det A}$,\; $\det A\T=\det A$,\; $\det(S\inv AS)=\det A$
+\item $\det(\alpha A)=\alpha^n\det A$;\; \achtung $\det(A+B)\neq\det A+\det B$
+\item Dreiecksmatrix: Produkt der Diagonale;\; $\det\mat{A&B\\0&D}=\det A\det D$
+\item $PA=LU$: $\det A=(-1)^{\#\text{Vertauschungen}}\prod u_{ii}$;\; $n$ ungerade, $A\T=-A\Rightarrow\det A=0$
+\end{liste}
+\kw{Entwicklung} nach Zeile $i$ (Spalte analog; die mit den meisten Nullen wählen):
+\fml{\det A=\sum_j(-1)^{i+j}a_{ij}\det A_{ij},\quad \text{Vorzeichen}\ \mat{+&-&+\\-&+&-\\+&-&+}}
+\kw{Sarrus} (nur $3\times3$): $aei+bfg+cdh-ceg-afh-bdi$ für $\mat{a&b&c\\d&e&f\\g&h&i}$\\
+\kw{Geometrie:} $\abs{\det[u\,v]}$ = Parallelogrammfläche, $\abs{\det[u\,v\,w]}=\abs{(u\times v)\cdot w}$ = Spatvolumen; Dreieck $\frac12$, Tetraeder $\frac16$. $A$ skaliert Volumen mit $\abs{\det A}$; $\det<0$ kehrt Orientierung um.\\
+$u\times v=\mat{u_2v_3-u_3v_2\\u_3v_1-u_1v_3\\u_1v_2-u_2v_1}$, $\perp u,v$, $\norm{u\times v}=\norm u\norm v\sin\angle(u,v)$\\
+\kw{Vandermonde:} $\det\mat{1&a&a^2\\1&b&b^2\\1&c&c^2}=(b-a)(c-a)(c-b)$
+
+%% ===== Woche 11 =====
+\thema{Eigenwerte \& Diagonalisierung}{7.1--7.3}
+$Ax=\lambda x$, $x\neq0$. \kw{EW:} $\det(A-\lambda I)=0$. \kw{EV:} $E_\lambda=\Kern(A-\lambda I)$
+\fml{\Spur A=\textstyle\sum\lambda_i,\qquad\det A=\prod\lambda_i}
+$2\times2$: $\lambda^2-(\Spur A)\lambda+\det A=0$\\
+\kw{Multiplizitäten:} AM = Vielfachheit der Nullstelle, $\GM=\dim E_\lambda=n-\Rang(A-\lambda I)$, $1\le\GM\le\AM$, $\sum\AM=n$ (in $\C$).
+\begin{liste}
+\item \kw{Diagonalisierbar} $\Leftrightarrow\GM=\AM$ für alle EW $\Leftrightarrow n$ lin.\ unabh.\ EV. Hinreichend: $n$ verschiedene EW, oder $A$ symmetrisch/normal.
+\item EV zu verschiedenen EW sind lin.\ unabhängig
+\item Reelle $A$: komplexe EW in Paaren $\lambda,\bar\lambda$ mit EV $x,\bar x$; $n$ ungerade $\Rightarrow$ mind.\ ein reeller EW
+\end{liste}
+\kw{$A=SDS\inv$}: $S=[s_1..s_n]$ EV, $D=\diag(\lambda_i)$, gleiche Reihenfolge!
+\fml{A^k=SD^kS\inv,\qquad e^{At}=Se^{Dt}S\inv,}
+mit $e^{Dt}=\diag(e^{\lambda_1t},\dots,e^{\lambda_nt})$.\\
+\kw{DGL} $\dot u=Au$: $u(t)=Se^{Dt}S\inv u(0)=\sum c_ie^{\lambda_it}s_i$ mit $Sc=u(0)$.\\
+2.\ Ordnung $\ddot y+a\dot y+by=0$: $u=\mat{y\\\dot y}$, $A=\mat{0&1\\-b&-a}$.\\
+\kw{Rekursion} $u_{k+1}=Au_k$: $u_k=\sum c_i\lambda_i^ks_i$\\
+\kw{EW-Tricks} (EV $x$ bleibt, ausser bei $A\T$, $S\inv AS$)\\[1pt]
+{\centering\begin{tabular}{@{}l|cccccc@{}}
+Matrix & $A^k$ & $A\inv$ & $A+cI$ & $cA$ & $A\T$ & $S\inv AS$\\\hline
+EW & $\lambda^k$ & $1/\lambda$ & $\lambda+c$ & $c\lambda$ & $\lambda$ & $\lambda$ (EV $S\inv x$)
+\end{tabular}\par}
+\begin{liste}
+\item (Block-)Dreiecksmatrix: EW auf der Diagonale (der Blöcke)
+\item Alle Zeilensummen $=s\Rightarrow$ EW $s$ mit EV $(1,..,1)\T$;\; singulär $\Leftrightarrow\lambda=0$, $E_0=\Kern A$
+\item $uv\T$: EW $v\T u$ (EV $u$), sonst $0$;\; $AB$ und $BA$: gleiche EW $\neq0$
+\item Ähnlich ($B=S\inv AS$) $\Rightarrow$ gleiches char.\ Polynom, EW, AM, GM. Umkehrung falsch!
+\end{liste}
+\kw{Spektralsatz:} $A=A\T$ reell $\Rightarrow$ alle EW reell, EV zu verschiedenen EW $\perp$, $A=QDQ\T$ mit $Q$ orthogonal. Mehrfacher EW: Gram-Schmidt \emph{innerhalb} $E_\lambda$!
+\fml{A=\textstyle\sum\lambda_iq_iq_i\T=\sum\lambda_iP_i}
+mit $\sum P_i=I$, $P_iP_j=0$ ($i\ne j$). Nur diagonalisierbar: $A=\sum\lambda_is_iv_i\T$, $v_i\T$ = Zeilen von $S\inv$ (schiefe Projektoren).\\
+\kw{Normal} $A\T A=AA\T$ $\Leftrightarrow$ unitär diagonalisierbar ($n$ orthogonale EV in $\C^n$).\\
+Symmetrisch: $\lambda\in\R$;\; antisymm.: $\lambda\in i\R$;\; orthogonal: $\abs\lambda=1$.\\
+\kw{Rayleigh} ($A=A\T$): $\lambda_{\min}\le\frac{x\T Ax}{x\T x}\le\lambda_{\max}$, angenommen in den EV.
+
+%% ===== Woche 12 =====
+\thema{Definitheit \& quadratische Formen}{7.4}
+\kw{Quadratische Form} $q(x)=x\T Ax$, $A=A\T$: $a_{ii}$ = Koeff.\ von $x_i^2$, $a_{ij}=\frac12$ Koeff.\ von $x_ix_j$. $ax_1^2+2bx_1x_2+cx_2^2\leftrightarrow\mat{a&b\\b&c}$ Für alle $x\neq0$:\\[1pt]
+{\centering\setlength{\tabcolsep}{1.8pt}\begin{tabular}{@{}l|l|l|l@{}}
+$A=A\T$ & $x\T Ax$ & EW & $2\times2$\\\hline
+pos.\ def.\ (s.p.d.) & $>0$ & alle $>0$ & $a>0$, $\det>0$\\
+neg.\ def. & $<0$ & alle $<0$ & $a<0$, $\det>0$\\
+pos.\ semidef. & $\ge0$ & alle $\ge0$ & $a,c\ge0$, $\det\ge0$\\
+indefinit & beides & $+$ und $-$ & $\det<0$
+\end{tabular}\par}
+\begin{liste}
+\item s.p.d.\ $\Leftrightarrow$ alle Pivots $>0$ (Gauss ohne Tausch) $\Leftrightarrow$ alle führenden Hauptminoren $>0$ (neg.\ def.: Vorzeichen $-,+,-,\dots$)
+\item Anzahl positiver Pivots = Anzahl positiver EW ($A$ symm.\ und regulär); Pivots $\neq$ EW, aber gleiches Produkt $\det A$
+\item s.p.d.\ $\Rightarrow$ regulär, $a_{ii}>0$, $A\inv$ s.p.d., $x\T Ay$ Skalarprodukt
+\item $A\T A$ immer pos.\ semidefinit; s.p.d.\ $\Leftrightarrow\Rang A=n$
+\end{liste}
+\kw{Bsp.} $x_1^2+8x_1x_2+cx_2^2$: $\mat{1&4\\4&c}\to$ Pivots $1,\,c-16$, also s.p.d.\ $\Leftrightarrow c>16$.\\
+\kw{Hauptachsentransformation:} $A=QDQ\T$, $y=Q\T x$ $\Rightarrow q=\sum\lambda_iy_i^2$\\
+\kw{Kegelschnitt} $x\T Ax=1$ in $\R^2$: $\lambda_1,\lambda_2>0$ \emph{Ellipse}, Halbachsen $\frac1{\sqrt{\lambda_i}}$ in Richtung $q_i$ (grösster EW = kürzeste Achse), Fläche $\frac{\pi}{\sqrt{\det A}}$;\; $\lambda_1>0>\lambda_2$ \emph{Hyperbel};\; $\lambda_1>0=\lambda_2$ \emph{zwei Parallelen};\; beide $\leq0$: leer. $\R^3$: alle $>0$ Ellipsoid, gemischt Hyperboloid.\\
+\kw{Bsp.} $5x_1^2+8x_1x_2+5x_2^2=1$: $A=\mat{5&4\\4&5}$, $\lambda=9,1$, EV $\mat{1\\1},\mat{1\\-1}$, Halbachsen $\frac13$, $1$.\\
+\kw{Extrema:} $\nabla g(x)=0$ und Hesse-Matrix s.p.d.\ $\Rightarrow$ Minimum, neg.\ def.\ $\Rightarrow$ Max., indefinit $\Rightarrow$ Sattel.
+
+%% ===== Woche 13 =====
+\thema{Schur \& Jordan}{7.6}
+\kw{Schur:} Für \emph{jedes} $A\in\C^{n\times n}$: $A=UTU\H$, $U$ unitär, $T$ obere $\triangle$ mit EW auf der Diagonale (nicht eindeutig). $A$ normal $\Leftrightarrow T$ diagonal. Reell: $T$ hat $1\times1$- und $2\times2$-Blöcke (komplexe Paare).
+\begin{rezept}
+\item EW $\lambda$ mit normiertem EV $u_1$, zu ONB $U_1=[u_1\,|\,\dots]$ ergänzen
+\item $U_1\H AU_1=\mat{\lambda&*\\0&A_1}$, dann gleich weiter mit $A_1$: $U_2=\mat{1&0\\0&\tilde U}$, $U=U_1U_2\cdots$
+\end{rezept}
+\kw{Jordan:} $A=SJS\inv$, $J=\diag(J_{\lambda_1,n_1},\dots)$, $J_{\lambda,3}=\mat{\lambda&1&0\\0&\lambda&1\\0&0&\lambda}$; eindeutig bis auf Blockreihenfolge.
+\begin{liste}
+\item \kw{GM} = Anzahl Blöcke zu $\lambda$,\; \kw{AM} = Summe der Blockgrössen
+\item Anz.\ Blöcke der Grösse $\ge k$: $\Rang N^{k-1}-\Rang N^k$, $N=A-\lambda I$
+\item $\AM=2$: $\GM\,1\to(2)$, $2\to(1,1)$.\; $\AM=3$: $1\to(3)$, $2\to(2,1)$, $3\to(1,1,1)$.\; $\AM=4$, $\GM=2$: $(3,1)$ \emph{oder} $(2,2)$, also $\Rang N^2$ prüfen!
+\end{liste}
+\kw{$S$ berechnen} (Kette): $Ns_1=0$, $Ns_2=s_1$, $Ns_3=s_2,\dots$; $S=[s_1\,s_2\,s_3..]$. Falls $\GM>1$: $s_1\in E_\lambda\cap\Bild N$ wählen, sonst ist $Ns_2=s_1$ unlösbar.\\
+\kw{Bsp.} $A=\mat{3&1\\-1&1}$: $\lambda=2$ ($\AM2,\GM1$), $N=\mat{1&1\\-1&-1}$, $s_1=\mat{1\\-1}$, $Ns_2=s_1\Rightarrow s_2=\mat{1\\0}$, $J=\mat{2&1\\0&2}$.\\
+$J_{\lambda,2}^k=\mat{\lambda^k&k\lambda^{k-1}\\0&\lambda^k}$,\quad $e^{J_{\lambda,3}t}=e^{\lambda t}\mat{1&t&t^2/2\\0&1&t\\0&0&1}$
+
+\thema{Singulärwertzerlegung (SVD)}{8.1}
+Für \emph{jedes} $A\in\R^{m\times n}$: $U\in\R^{m\times m}$, $V\in\R^{n\times n}$ orthogonal, $\Sigma\in\R^{m\times n}$ diagonal
+\fml{A=U\Sigma V\T=\sum_{i=1}^r\sigma_iu_iv_i\T,\qquad\sigma_1\ge\dots\ge\sigma_r>0}
+$Av_i=\sigma_iu_i$,\; $A\T u_i=\sigma_iv_i$,\; $\sigma_i=\sqrt{\lambda_i(A\T A)}$,\; $r$ = Anzahl $\sigma_i>0$
+\begin{rezept}
+\item $A\T A$: EW $\lambda_1\ge\dots\ge\lambda_n\ge0$ und \emph{orthonormale} EV $v_i\to V$
+\item $\sigma_i=\sqrt{\lambda_i}$ in $\Sigma$ ($m\times n$, mit Nullen auffüllen)
+\item $u_i=\frac1{\sigma_i}Av_i$ für $i\le r$;\; $u_{r+1}..u_m$: ONB von $\Kern A\T$ (Gram-Schmidt, in $\R^3$ Kreuzprodukt)
+\end{rezept}
+Falls $m<n$: einfacher mit $A\T=V\Sigma\T U\T$ (also $AA\T$ für $U$, $v_i=\frac1{\sigma_i}A\T u_i$).\\
+\kw{Bsp.} $A=\mat{2&2\\-1&1}$, $A\T A=\mat{5&3\\3&5}$, $\lambda=8,2$: $V=\frac1{\sqrt2}\mat{1&-1\\1&1}$, $\Sigma=\mat{2\sqrt2&0\\0&\sqrt2}$, $U=I$.\\
+\kw{Fundamentalsatz II} (ONB der 4 Räume)\\[1pt]
+{\centering\begin{tabular}{@{}ll|ll@{}}
+$\Bild A\T$ & $v_1..v_r$ & $\Kern A$ & $v_{r+1}..v_n$\\
+$\Bild A$ & $u_1..u_r$ & $\Kern A\T$ & $u_{r+1}..u_m$
+\end{tabular}\par}
+\begin{liste}
+\item $\sigma_i$ eindeutig; $u_i,v_i$ bei einfachem $\sigma_i>0$ nur bis auf \emph{gemeinsames} Vorzeichen
+\item $A$ symmetrisch: $\sigma_i=\abs{\lambda_i}$, bei s.p.d.\ ist SVD = Spektralzerlegung. Quadratisch: $\abs{\det A}=\prod\sigma_i$. Orthogonal: alle $\sigma_i=1$
+\item \kw{Reduziert:} nur $u_1..u_r$, $\Sigma_r$, $v_1..v_r$
+\end{liste}
+
+%% ===== Woche 14 (Repetition) =====
+\thema{Repetition: Schnell-Check}{}
+{\centering\begin{tabular}{@{}l|l|l@{}}
+Zerlegung & existiert für & Faktoren\\\hline
+$PA=LU$ & jede & $\triangle$, Zeilenstufenform\\
+$A=QR$ & Sp.\ unabh. & ONB, obere $\triangle$\\
+$A=SDS\inv$ & $\GM=\AM$ & EV, EW\\
+$A=QDQ\T$ & $A=A\T$ & ONB aus EV, EW\\
+$A=UTU\H$ & quadratisch & unitär, obere $\triangle$\\
+$A=SJS\inv$ & quadratisch & Hauptvektoren, Blöcke\\
+$A=U\Sigma V\T$ & jede & ONB, $\sqrt{\text{EW}(A\T A)}$, ONB
+\end{tabular}\par}
+\kw{Matrix konstruieren:} EW/EV vorgeben $\to A=SDS\inv$; symmetrisch $\to$ orthogonale EV; $\det=d$: $\diag(d,1,..,1)$; nicht diagonalisierbar: $\mat{\lambda&1\\0&\lambda}$; normal, nicht symm.: $\mat{a&-b\\b&a}$ (EW $a\pm ib$).\\
+\kw{Kontrollen:} $\Spur=\sum\lambda_i$, $\det=\prod\lambda_i$, $AS=SD$, $Q\T Q=I$, $A\cdot(\text{Kernvektor})=0$, $r+\dim\Kern=n$.\\
+\kw{Graphisch:} EV = Richtungen, die $A$ nicht dreht; Spiegelung $1,-1$; Projektion $1,0$; Scherung $1$ ($\AM2,\GM1$); Drehung ($\varphi\ne0,\pi$): keine reellen.
+
+\end{multicols*}
 \end{document}
