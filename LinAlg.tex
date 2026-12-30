@@ -169,5 +169,27 @@ Spalten von $T$ ($S\inv$): neue Basis in alten Koord. Rang bleibt gleich; bei $X
 \item $L_{A\T}$: gleicher Rang $r$, $\dim\Kern=m-r$; $L_A$ injektiv $\Leftrightarrow L_{A\T}$ surjektiv
 \end{liste}
 
+%% ===== Woche 07 =====
+\thema{Normen \& Skalarprodukte}{4.1, 4.3}
+\kw{Norm:} (N1) $\norm v=0\Rightarrow v=0$, (N2) $\norm{\alpha v}=\abs\alpha\norm v$, (N3) $\norm{v+w}\le\norm v+\norm w$.\\
+$\norm x_1=\sum\abs{x_i}$, $\norm x_\infty=\max\abs{x_i}$, $\norm f_{L^2}^2=\int f^2$;\; $\norm x_\infty\le\norm x_2\le\norm x_1$\\
+\kw{Matrixnorm} $\norm A=\max_{\norm x=1}\norm{Ax}$: $\norm{Ax}\le\norm A\norm x$, $\norm{AB}\le\norm A\norm B$
+\begin{liste}
+\item $\norm A_1$ = max.\ \emph{Spalten}summe der $\abs{a_{ij}}$;\; $\norm A_\infty$ = max.\ \emph{Zeilen}summe
+\item $\norm A_2=\sqrt{\lambda_{\max}(A\T A)}$;\; $A$ symmetrisch: $\max\abs{\lambda_i}$;\; orthogonal: $1$
+\item $\norm A_F=\sqrt{\sum a_{ij}^2}=\sqrt{\Spur(A\T A)}$ (nicht induziert);\; $\norm A_2\le\norm A_F$
+\item $\norm{A\inv}_2=1/\sqrt{\lambda_{\min}(A\T A)}$;\; $\abs\lambda\le\norm A$ für jeden EW
+\end{liste}
+\kw{Skalarprodukt:} (S1) linear im \emph{2.}\ Argument, (S2) symmetrisch, (S3) $\sk xx\ge0$ und $=0$ nur für $x=0$. Bsp.: $x\T y$;\; $x\T Gy$ mit $G$ s.p.d.;\; $\int_a^bfg\,dt$;\; $\Spur(A\T B)$.\\
+\kw{Gram-Matrix:} $G_{ij}=\sk{b_i}{b_j}$ (s.p.d.) $\Rightarrow\sk xy=\mathbf x\T G\mathbf y$ in Koordinaten.\\
+\kw{Cauchy-Schwarz:} $\abs{\sk xy}\le\norm x\norm y$ (\glqq=\grqq{} $\Leftrightarrow$ lin.\ abhängig)\\
+\kw{Pythagoras:} $x\perp y\Rightarrow\norm{x\pm y}^2=\norm x^2+\norm y^2$\\
+\kw{Norm aus Skalarprodukt} $\Leftrightarrow\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$. Allg.: $\norm{x+y}^2=\norm x^2+2\sk xy+\norm y^2$\\
+\kw{Projektion} auf $y$:\; $P_yx=\dfrac{\sk yx}{\sk yy}\,y$, Rest $x-P_yx\perp y$\\
+\kw{ONB} $\{e_i\}$ (orthonormal $\Rightarrow$ lin.\ unabh.): $v=\sum\sk{e_i}v\,e_i$\\
+\kw{Parseval:} $\sk vw=\sum\sk{e_i}v\sk{e_i}w$,\; $\norm v^2=\sum\sk{e_i}v^2$\\
+\kw{Auf Unterraum} $U$ mit ONB $q_1..q_k$: $P_Ux=\sum_{i=1}^k\sk{q_i}x\,q_i$ = beste Approx.\ in $U$; Abstand $\norm{x-P_Ux}=\sqrt{\norm x^2-\norm{P_Ux}^2}$.\\
+$\int_0^1t^k=\frac1{k+1}$;\quad $\int_{-1}^1t^k=\frac2{k+1}$ ($k$ gerade), $0$ ($k$ ungerade)
+
 \end{multicols*}
 \end{document}
