@@ -118,5 +118,16 @@ $D(\varphi)=\mat{\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi}$,\; $D(\varp
 \kw{Householder} (Spiegelung an Ebene $\perp u$): $Q=I-2\frac{uu\T}{u\T u}$. $Q=Q\T=Q\inv$, $\det Q=-1$, $Qu=-u$, $Qx=x$ für $x\perp u$.\\
 $x$ auf $\pm\norm x e_1$ spiegeln: $u=x\mp\norm xe_1$. \kw{2D}, Achse im Winkel $\frac\varphi2$: $\mat{\cos\varphi&\sin\varphi\\\sin\varphi&-\cos\varphi}$
 
+%% ===== Woche 04 =====
+\thema{Vektorräume, Bild \& Kern}{2.1--2.2}
+\kw{Unterraum} $U\subseteq V$: (0) $0\in U$, (1) $x,y\in U\Rightarrow x+y\in U$, (2) $\alpha x\in U$. Kurz: $\alpha u+v\in U$. \kw{Widerlegen:} $0\notin U$ oder ein konkretes Gegenbeispiel.
+\begin{liste}
+\item \kw{Ja:} $\Span\{\dots\}$, $\Kern$, $\Bild$, $U\cap W$, $U+W$, $\{Ax=0\}$, $\{f: f(a)=0\}$, symmetrische Matrizen, $\{\Spur A=0\}$, gerade Funktionen
+\item \kw{Nein:} $\{Ax=b\}$ mit $b\ne0$, $U\cup W$ (i.\,A.), $\{f(a)=1\}$, $\{\det A=0\}$, reguläre Matrizen, $\{x_1x_2=0\}$, $\{x\ge0\}$, Polynome vom Grad \emph{genau} $n$
+\end{liste}
+$\PP_n$ = Polynome vom Grad $\le n-1$, also $\dim\PP_n=n$ \emph{(Skript-Konvention!)}. $\dim\R^{m\times n}=mn$, symmetrisch: $\frac{n(n+1)}2$, antisymm.: $\frac{n(n-1)}2$. $C^k$, $L^2$, $\PP$: $\infty$-dimensional.\\
+$\Bild A=\{Ax\}=\Span\{a_1,\dots,a_n\}\subseteq\R^m$,\; $\Kern A=\{x:Ax=0\}\subseteq\R^n$\\
+\kw{Erzeugendensystem:} jedes $b\in V$ ist Linearkombination. In $\R^m$: $[v_1\dots v_k]$ hat $\Rang=m$. Liegt $b\in\Span\{v_i\}$? $\to$ LGS $[v_1\dots v_k\,|\,b]$ lösbar?
+
 \end{multicols*}
 \end{document}
