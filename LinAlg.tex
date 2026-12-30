@@ -81,5 +81,27 @@ $Ax=b$ mit $m$ Gleichungen, $n$ Unbekannten. $r$ = Anzahl Pivots, $n-r$ freie Va
 \kw{Allgemeine Lösung:} $x=x_p+\alpha_1v_1+\dots+\alpha_{n-r}v_{n-r}$, mit $x_p$: freie Var. $=0$ setzen; $v_i\in\Kern A$: $i$-te freie Var. $=1$, übrige $0$, rechte Seite $0$.\\
 \kw{LGS mit Parameter:} bis zur Zeilenstufenform eliminieren, \emph{nie} durch Terme teilen, die $0$ sein können. Dann Fälle: Pivot $\neq0$ / Pivot $=0$ und KB erfüllt ($\infty$) / verletzt (keine).
 
+%% ===== Woche 02 =====
+\thema{Matrizen, Inverse \& LU}{1.3--1.6}
+\begin{liste}
+\item $(AB)\T=B\T A\T$,\; $(AB)\inv=B\inv A\inv$,\; $(A\T)\inv=(A\inv)\T$
+\item $\Rang(AB)\le\min\{\Rang A,\Rang B\}$;\; $\Rang A=\Rang A\T=\Rang A\T A$
+\item $DA$ ($D$ diagonal) skaliert \emph{Zeilen}, $AD$ skaliert \emph{Spalten}
+\item $AB=0\not\Rightarrow A=0$ oder $B=0$;\; $(A+B)^2=A^2+AB+BA+B^2$
+\item $A\T A$, $AA\T$, $A+A\T$ sind symmetrisch, $A-A\T$ antisymmetrisch
+\end{liste}
+\kw{Invertierbar} ($A\in\R^{n\times n}$ regulär) $\Leftrightarrow \Rang A=n \Leftrightarrow \det A\neq0 \Leftrightarrow \Kern A=\{0\} \Leftrightarrow Ax=b$ für alle $b$ (eindeutig) lösbar $\Leftrightarrow$ Spalten/Zeilen sind Basis von $\R^n$ $\Leftrightarrow 0$ ist kein EW.\\
+\kw{Gauss-Jordan:} $[A\,|\,I]\to[I\,|\,A\inv]$.\quad
+$\mat{a&b\\c&d}\inv=\frac1{ad-bc}\mat{d&-b\\-c&a}$\\
+\kw{Blockdreieck:} $\mat{A&B\\0&D}\inv=\mat{A\inv&-A\inv BD\inv\\0&D\inv}$\\
+\kw{LU-Zerlegung} $PA=LU$ ($L$: untere $\triangle$ mit Einsen, $U$: Zeilenstufenform)
+\begin{rezept}
+\item Gauss ohne Skalieren von Zeilen. Schritt \glqq Zeile$_i\,-\,\ell\cdot$Zeile$_j$\grqq{} $\Rightarrow$ Eintrag $L_{ij}=+\ell$.
+\item Zeilentausch: in $U$ und $P$ tauschen, in $L$ nur die \emph{bereits berechneten} Einträge (unter der Diagonalen).
+\item $Ax=b$ lösen: $Ly=Pb$ (vorwärts), dann $Ux=y$ (rückwärts).
+\end{rezept}
+Ohne Zeilentausch ist LU einer regulären Matrix eindeutig. $P\inv=P\T$.\\
+\kw{Eliminationsmatrix} $E_{ij}(\ell)$: $I$ mit $\ell$ an Stelle $ij$; $E_{ij}(\ell)\inv=E_{ij}(-\ell)$. $EA$ wirkt auf Zeilen, $AE$ auf Spalten.
+
 \end{multicols*}
 \end{document}
