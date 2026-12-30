@@ -103,5 +103,20 @@ $\mat{a&b\\c&d}\inv=\frac1{ad-bc}\mat{d&-b\\-c&a}$\\
 Ohne Zeilentausch ist LU einer regulären Matrix eindeutig. $P\inv=P\T$.\\
 \kw{Eliminationsmatrix} $E_{ij}(\ell)$: $I$ mit $\ell$ an Stelle $ij$; $E_{ij}(\ell)\inv=E_{ij}(-\ell)$. $EA$ wirkt auf Zeilen, $AE$ auf Spalten.
 
+%% ===== Woche 03 =====
+\thema{Orthogonale Matrizen}{1.7--1.8}
+$\sk xy=x\T y$,\; $\norm x_2=\sqrt{x\T x}$,\; $\cos\angle(x,y)=\frac{\sk xy}{\norm x\norm y}$\\
+\kw{Orthogonal:} $Q\T Q=I$ (unitär: $Q\H Q=I$) $\Leftrightarrow Q\inv=Q\T$ $\Leftrightarrow$ Spalten bilden ONB (Zeilen dann auch). \achtung Spalten müssen Norm $1$ haben!
+\begin{liste}
+\item Erhält Skalarprodukt, Längen, Winkel: $\sk{Qx}{Qy}=\sk xy$, $\norm{Qx}=\norm x$
+\item $Q_1Q_2$, $Q\inv$, $I$, Permutationen orthogonal;\; $\det Q=\pm1$;\; $\abs\lambda=1$
+\end{liste}
+\kw{Drehung} um $\varphi$ (Gegenuhrzeigersinn):
+$D(\varphi)=\mat{\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi}$,\; $D(\varphi)\inv=D(-\varphi)=D(\varphi)\T$\\
+\kw{Givens:} $G(\varphi)=D(-\varphi)=\mat{c&s\\-s&c}$. Mit $c=\frac ar$, $s=\frac br$, $r=\sqrt{a^2+b^2}$ gilt $G\mat{a\\b}=\mat{r\\0}$. In $\R^n$: $c,s$ in Zeilen/Spalten $i,j$, sonst $I$.\\
+\kw{Drehung in $\R^3$} um $e_3$: $\mat{c&-s&0\\s&c&0\\0&0&1}$,\; um $e_1$: $\mat{1&0&0\\0&c&-s\\0&s&c}$,\; um $e_2$: $\mat{c&0&s\\0&1&0\\-s&0&c}$. Achse = EV zu $\lambda=1$, $\Spur=1+2\cos\varphi$.\\
+\kw{Householder} (Spiegelung an Ebene $\perp u$): $Q=I-2\frac{uu\T}{u\T u}$. $Q=Q\T=Q\inv$, $\det Q=-1$, $Qu=-u$, $Qx=x$ für $x\perp u$.\\
+$x$ auf $\pm\norm x e_1$ spiegeln: $u=x\mp\norm xe_1$. \kw{2D}, Achse im Winkel $\frac\varphi2$: $\mat{\cos\varphi&\sin\varphi\\\sin\varphi&-\cos\varphi}$
+
 \end{multicols*}
 \end{document}
