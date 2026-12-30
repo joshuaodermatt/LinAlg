@@ -129,5 +129,27 @@ $\PP_n$ = Polynome vom Grad $\le n-1$, also $\dim\PP_n=n$ \emph{(Skript-Konventi
 $\Bild A=\{Ax\}=\Span\{a_1,\dots,a_n\}\subseteq\R^m$,\; $\Kern A=\{x:Ax=0\}\subseteq\R^n$\\
 \kw{Erzeugendensystem:} jedes $b\in V$ ist Linearkombination. In $\R^m$: $[v_1\dots v_k]$ hat $\Rang=m$. Liegt $b\in\Span\{v_i\}$? $\to$ LGS $[v_1\dots v_k\,|\,b]$ lösbar?
 
+%% ===== Woche 05 =====
+\thema{Basis, Dimension \& Fundamentalsatz}{2.3--2.6}
+\kw{Linear unabhängig:} $\sum x_iv_i=0\Rightarrow$ alle $x_i=0$. In $\R^m$: $\Leftrightarrow\Rang[v_1\dots v_k]=k$; bei $k=m$: $\det\ne0$. Polynome/Matrizen: zuerst Koordinatenvektoren bilden. Funktionen: mehrere Werte $t_i$ einsetzen, LGS nur trivial lösbar $\Rightarrow$ unabhängig.\\
+$\dim V=n$: mehr als $n$ Elemente sind abhängig, weniger als $n$ nicht erzeugend; genau $n$: unabhängig $\Leftrightarrow$ erzeugend $\Leftrightarrow$ Basis.\\
+\kw{Basen aus der Zeilenstufenform $U$ von $A$}
+\begin{liste}
+\item $\Bild A$: Pivotspalten von $A$ (\emph{nicht} von $U$! $\Bild A\neq\Bild U$)
+\item $\Bild A\T$ (Zeilenraum): Zeilen $\neq0$ von $U$
+\item $\Kern A=\Kern U$: je freie Variable eine Lösung von $Ux=0$
+\item $\Kern A\T$: $A\T y=0$ lösen, oder die KB ablesen ($y\T b=0$)
+\end{liste}
+\kw{Fundamentalsatz I}\\[1pt]
+{\centering\begin{tabular}{@{}l|ll@{}}
+in $\R^n$ & $\dim\Bild A\T=r$ & $\dim\Kern A=n-r$\\
+in $\R^m$ & $\dim\Bild A=r$ & $\dim\Kern A\T=m-r$
+\end{tabular}\par}
+$\Kern A\perp\Bild A\T$, $\Bild A\perp\Kern A\T$ (orthogonale Komplemente): $\R^n=\Kern A\oplus\Bild A\T$, $\R^m=\Bild A\oplus\Kern A\T$ mit eindeutiger Zerlegung.\\
+$Ax=b$ lösbar $\Leftrightarrow b\perp\Kern A\T$.\; $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$\\
+\kw{Basiswechsel} alt $\mathcal B=\{b_j\}$, neu $\tilde{\mathcal B}=\{\tilde b_j\}$: Spalte $j$ von $C$ = Koordinaten von $\tilde b_j$ in $\mathcal B$.
+\fml{C\tilde x=x,\qquad \tilde x=C\inv x\quad(\text{LGS lösen})}
+In $\R^n$ mit $B=[b_1\dots b_n]$, $\tilde B=[\tilde b_1\dots\tilde b_n]$: $Bx=\tilde B\tilde x$, $C=B\inv\tilde B$. Direkt: $[B\,|\,\tilde B]\to[I\,|\,C]$.
+
 \end{multicols*}
 \end{document}
